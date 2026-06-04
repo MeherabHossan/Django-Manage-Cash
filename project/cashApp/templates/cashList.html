@@ -1,0 +1,32 @@
+{% extends 'base/base.html' %}
+{% block body %}
+
+
+<div class="container">
+    
+  
+    
+    {% for i in data %}
+        
+    
+            
+
+<div class="card w-50">
+  <div class="card-body">
+    <h5 class="card-title">{{i.sources}}</h5>
+    <p class="card-text">Amount:{{i.amount}} | {{i.date}} | {{i.total}}</p>
+    <a href="{% url 'editCash' i.id %}" class="btn btn-primary">Edit</a>
+  </div>
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+{% endblock body %}
+
+
+
+

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>{{ form_title }}</title>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <!-- Messages -->
+    {% include "messages.html" %}
+
+    <!-- Title -->
+    <h2 class="text mb-4">
+        {{ form_title }}
+    </h2>
+
+    <!-- Form -->
+    <form method="POST"  style="max-width: 500px;">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            {{ form.as_p }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-10">
+            {{ btn }}
+        </button>
+    </form>
+
+    <!-- Links -->
+    <div class="text mt-3">
+
+        {% if form_title == "Login Here" %}
+
+            <p>
+                Don't have an account?
+                <a href="{% url 'register' %}">Register</a>
+            </p>
+
+        {% else %}
+
+            <p>
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

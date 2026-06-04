@@ -1,0 +1,16 @@
+{% extends 'base/base.html' %}
+{% block body %}
+
+<h2>{{form_title}}</h2>
+<form action="" method="post" class="container" enctype="multipart/form-data">
+{% csrf_token %}
+
+{{form.as_p}}
+
+
+<button class="btn btn-success">{{btn}}</button>
+</form>
+
+
+{% endblock body %}
+
